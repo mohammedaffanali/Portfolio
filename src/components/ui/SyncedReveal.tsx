@@ -39,9 +39,10 @@ export function SyncedReveal({
           ease: "power3.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 86%",
-            end: "bottom 14%",
-            toggleActions: "play reverse play reverse",
+            start: "top 90%",
+            end: "bottom 8%",
+            toggleActions: "play none none reverse",
+            invalidateOnRefresh: true,
           },
         }
       );

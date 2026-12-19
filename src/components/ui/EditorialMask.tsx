@@ -32,18 +32,16 @@ export function EditorialMask({
     const lineEls = root.querySelectorAll<HTMLElement>("[data-mask-line]");
     const ctx = gsap.context(() => {
       const fromVars = {
-        yPercent: -32,
+        yPercent: -24,
         opacity: 0,
-        filter: "blur(6px)",
         clipPath: "inset(0% 0% 100% 0%)",
       };
       const toVars = {
         yPercent: 0,
         opacity: 1,
-        filter: "blur(0px)",
         clipPath: "inset(0% 0% 0% 0%)",
-        duration: 0.72,
-        stagger: 0.085,
+        duration: 0.65,
+        stagger: 0.08,
         ease: "power3.out",
       };
 
@@ -54,9 +52,10 @@ export function EditorialMask({
           ...toVars,
           scrollTrigger: {
             trigger: root,
-            start: "top 86%",
-            end: "bottom 14%",
-            toggleActions: "play reverse play reverse",
+            start: "top 90%",
+            end: "bottom 8%",
+            toggleActions: "play none none reverse",
+            invalidateOnRefresh: true,
           },
         });
       }

@@ -96,9 +96,9 @@ export function HeroAvatar3D({ syncRef, reducedMotion, isCompact }: HeroAvatar3D
       targetZ - (1 - w) * 0.6
     );
 
-    if (keyLightRef.current) keyLightRef.current.intensity = 15 * w;
-    if (fillLightRef.current) fillLightRef.current.intensity = 8 * w;
-    if (rimLightRef.current) rimLightRef.current.intensity = 10 * w;
+    if (keyLightRef.current) keyLightRef.current.intensity = 12 * w;
+    if (fillLightRef.current) fillLightRef.current.intensity = 5.5 * w;
+    if (rimLightRef.current) rimLightRef.current.intensity = 9 * w;
 
     if (podRef.current && !reducedMotion) {
       const lookX = THREE.MathUtils.clamp(state.pointer.x * 0.34, -0.36, 0.36);
@@ -172,11 +172,12 @@ export function HeroAvatar3D({ syncRef, reducedMotion, isCompact }: HeroAvatar3D
           <meshPhysicalMaterial
             color="#bae6fd"
             transparent
-            opacity={0.12}
-            roughness={0.04}
-            metalness={0.1}
-            clearcoat={1}
-            clearcoatRoughness={0.04}
+            opacity={0.06}
+            depthWrite={false}
+            roughness={0.14}
+            metalness={0.08}
+            clearcoat={0.65}
+            clearcoatRoughness={0.12}
           />
         </mesh>
 

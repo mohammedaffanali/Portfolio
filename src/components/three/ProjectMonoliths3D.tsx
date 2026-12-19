@@ -17,9 +17,9 @@ const PANELS: Array<{
   rot: [number, number, number];
   scale: [number, number, number];
 }> = [
-  { pos: [-2.6, 0.55, -0.8], rot: [0.08, 0.48, -0.04], scale: [1.25, 1.9, 0.08] },
-  { pos: [2.75, -0.35, -1.3], rot: [-0.06, -0.44, 0.06], scale: [1.3, 2.0, 0.08] },
-  { pos: [0.35, 1.55, -2.8], rot: [0.16, 0.14, 0], scale: [1.7, 0.95, 0.08] },
+  { pos: [-2.8, 0.55, -2.6], rot: [0.08, 0.44, -0.04], scale: [1.18, 1.8, 0.08] },
+  { pos: [2.95, -0.35, -3.1], rot: [-0.06, -0.4, 0.06], scale: [1.22, 1.88, 0.08] },
+  { pos: [0.35, 1.6, -4.4], rot: [0.14, 0.14, 0], scale: [1.6, 0.9, 0.08] },
 ];
 
 export function ProjectMonoliths3D({
@@ -78,11 +78,12 @@ export function ProjectMonoliths3D({
               <boxGeometry args={[1, 1, 1]} />
               <meshPhysicalMaterial
                 color="#0c152d"
-                metalness={0.35}
-                roughness={0.1}
-                transmission={0.55}
-                ior={1.48}
-                clearcoat={1}
+                metalness={0.4}
+                roughness={0.12}
+                transparent
+                opacity={0.42}
+                depthWrite={false}
+                clearcoat={0.9}
                 emissive={accentColor}
                 emissiveIntensity={0.18}
               />

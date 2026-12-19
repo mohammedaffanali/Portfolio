@@ -167,8 +167,8 @@ export function NeuralStrand3D({
     if (!root) return;
 
     if (!reducedMotion) {
-      const targetRotZ = state.pointer.x * 0.12;
-      const targetRotX = -state.pointer.y * 0.08;
+      const targetRotZ = state.pointer.x * 0.045;
+      const targetRotX = -state.pointer.y * 0.025;
       root.rotation.z = THREE.MathUtils.damp(root.rotation.z, targetRotZ, 3.2, delta);
       root.rotation.x = THREE.MathUtils.damp(root.rotation.x, targetRotX, 3.2, delta);
       root.position.y = Math.sin(state.clock.elapsedTime * 0.45 + syncRef.current.cameraProgress * 3) * 0.08;

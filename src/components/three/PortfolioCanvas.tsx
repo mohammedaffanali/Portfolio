@@ -72,10 +72,13 @@ function SceneRig({
   const targetColor = useRef(new THREE.Color("#bae6fd"));
   const scratchColor = useRef(new THREE.Color("#bae6fd"));
   const targetFogColor = useRef(new THREE.Color(TOKENS.colors.obsidian));
+  const lastProgressRef = useRef(0);
 
   useFrame((state, delta) => {
     const snap = syncRef.current;
     const p = THREE.MathUtils.clamp(snap.cameraProgress, 0, 1);
+    const jumpDelta = Math.abs(p - lastProgressRef.current);
+    lastProgressRef.current = p;
 
     const rawPx = reducedMotion ? 0 : pointerRef.current.x;
     const rawPy = reducedMotion ? 0 : pointerRef.current.y;
@@ -96,7 +99,7 @@ function SceneRig({
       desiredLook.current.y += py * 0.16 * parallaxScale;
     }
 
-    const dampSpeed = reducedMotion ? 16 : 4.5;
+    const dampSpeed = reducedMotion || jumpDelta > 0.25 ? 16 : 5.2;
     camera.position.x = THREE.MathUtils.damp(camera.position.x, desiredPos.current.x, dampSpeed, delta);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, desiredPos.current.y, dampSpeed, delta);
     camera.position.z = THREE.MathUtils.damp(camera.position.z, desiredPos.current.z, dampSpeed, delta);
@@ -237,7 +240,7 @@ function SceneRig({
       />
 
       <group>
-        <AtmosphericField3D count={particleCount} reducedMotion={reducedMotion} />
+        <AtmosphericField3D count={particleCount} reducedMotion={reducedMotion} isLight={isLight} />
         <NeuralStrand3D syncRef={syncRef} reducedMotion={reducedMotion} isCompact={isCompact} />
 
         <Suspense fallback={null}>

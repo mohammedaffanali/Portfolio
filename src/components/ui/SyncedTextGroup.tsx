@@ -33,16 +33,14 @@ export function SyncedTextGroup({
     const ctx = gsap.context(() => {
       const fromVars = {
         opacity: 0,
-        y: -10,
-        filter: "blur(4px)",
+        y: -8,
         clipPath: "inset(0% 0% 100% 0%)",
       };
       const toVars = {
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
         clipPath: "inset(0% 0% 0% 0%)",
-        duration: 0.62,
+        duration: 0.56,
         stagger,
         ease: "power3.out",
       };
@@ -54,9 +52,10 @@ export function SyncedTextGroup({
           ...toVars,
           scrollTrigger: {
             trigger: root,
-            start: "top 86%",
-            end: "bottom 14%",
-            toggleActions: "play reverse play reverse",
+            start: "top 90%",
+            end: "bottom 8%",
+            toggleActions: "play none none reverse",
+            invalidateOnRefresh: true,
           },
         });
       }

@@ -89,7 +89,7 @@ export function ProjectShowcaseRow({
               <ProjectBlueprintVisual project={project} />
             )}
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070d]/92 via-[#04070d]/18 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070d]/95 via-[#04070d]/35 to-transparent" />
 
             <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-[#ffffff]/15 bg-[#060b14]/88 px-3 py-1 font-mono text-[10px] text-[#7dd3fc] backdrop-blur-md">
@@ -116,7 +116,7 @@ export function ProjectShowcaseRow({
         </div>
 
         {/* Editorial Narrative & Verified Details */}
-        <SyncedTextGroup className={`lg:col-span-5 ${reverse ? "lg:order-1" : "lg:order-2"}`}>
+        <SyncedTextGroup className={`about-header-scrim rounded-2xl p-4 sm:p-5 lg:col-span-5 ${reverse ? "lg:order-1" : "lg:order-2"}`}>
           <div className="flex items-center gap-3">
             <span data-animate-text className="font-mono text-2xl font-bold text-[var(--accent-ice)]">
               {num}

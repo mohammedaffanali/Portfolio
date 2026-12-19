@@ -128,7 +128,7 @@ export function SkillsSection({
                     <Network className="h-3.5 w-3.5" />
                     Neural Hub // {current.shortLabel}
                   </span>
-                  <span className="text-xs text-slate-500">•</span>
+                  <span className="text-xs text-[var(--ink-muted)]">•</span>
                   <span data-animate-text className="font-mono text-[11px] text-[var(--ink-muted)]">
                     Linked to{" "}
                     {current.connectedTo
@@ -191,9 +191,9 @@ export function SkillsSection({
 
           {/* Related Projects Highlight Bar */}
           {activeItem && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-400/25 bg-sky-400/[0.06] px-4 py-3 text-xs">
-              <div className="text-slate-200">
-                <span className="font-mono text-sky-300">{activeItem.name}</span>{" "}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--accent-blue)]/[0.08] px-4 py-3 text-xs">
+              <div className="text-[var(--ink-secondary)]">
+                <span className="font-mono text-[var(--accent-blue)]">{activeItem.name}</span>{" "}
                 is verified in:{" "}
                 <span className="font-semibold text-white">
                   {activeItem.projects.join(", ")}
@@ -202,7 +202,7 @@ export function SkillsSection({
               <button
                 type="button"
                 onClick={() => scrollToSection("projects")}
-                className="font-mono text-sky-300 hover:text-sky-200"
+                className="font-mono text-[var(--accent-blue)] hover:text-[var(--accent-ice)]"
               >
                 Inspect Projects ↓
               </button>

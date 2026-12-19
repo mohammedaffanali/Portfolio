@@ -53,14 +53,12 @@ export function EducationMonolith3D({ syncRef, reducedMotion }: EducationMonolit
           <octahedronGeometry args={[0.85, 0]} />
           <meshPhysicalMaterial
             color="#a78bfa"
-            metalness={0.2}
-            roughness={0.08}
-            transmission={0.76}
-            ior={1.52}
-            thickness={0.9}
-            clearcoat={1}
+            metalness={0.28}
+            roughness={0.1}
+            clearcoat={0.9}
             transparent
-            opacity={0.86}
+            opacity={0.56}
+            depthWrite={false}
           />
         </mesh>
 

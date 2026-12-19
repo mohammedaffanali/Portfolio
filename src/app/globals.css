@@ -67,7 +67,16 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--ink);
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 420ms ease, color 320ms ease;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 /* Arctic Titanium & Pearl Daylight Theme */
@@ -238,6 +247,9 @@ html.light .text-white {
 html.light .preserve-white {
   color: #ffffff;
 }
+html.light .text-slate-100 {
+  color: var(--ink);
+}
 html.light .text-slate-200,
 html.light .text-slate-300,
 html.light .text-slate-400 {
@@ -249,8 +261,9 @@ html.light .text-emerald-300 {
 html.light .text-amber-200 {
   color: #b45309;
 }
+html.light .text-sky-200,
 html.light .text-sky-300 {
-  color: var(--accent-ice);
+  color: var(--accent-blue);
 }
 html.light .bg-obsidian,
 html.light .bg-obsidian\/70,

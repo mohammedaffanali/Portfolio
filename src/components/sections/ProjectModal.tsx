@@ -54,7 +54,7 @@ export function ProjectModal({ project, stars, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[65] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[65] flex items-center justify-center overscroll-contain bg-black/80 p-4 backdrop-blur-md sm:p-6"
         >
           <motion.div
             ref={dialogRef}
@@ -64,7 +64,7 @@ export function ProjectModal({ project, stars, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 18 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-panel relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 p-6 focus:outline-none sm:p-8"
+            className="glass-panel relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 p-6 focus:outline-none sm:p-8"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">

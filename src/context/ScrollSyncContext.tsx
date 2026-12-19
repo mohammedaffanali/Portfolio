@@ -20,6 +20,10 @@ import {
 } from "@/config/sections";
 
 gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+  // Prevent Android Chrome URL-bar show/hide height fluctuations from forcing layout jumps mid-scroll
+  ScrollTrigger.config({ ignoreMobileResize: true });
+}
 
 export interface SectionGeometry {
   id: SectionId;

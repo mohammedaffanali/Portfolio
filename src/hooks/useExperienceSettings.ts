@@ -46,12 +46,23 @@ export function useExperienceSettings(): ExperienceSettings {
 
       const particleCount = reducedMotion ? 220 : tier === "mobile" ? 320 : tier === "tablet" ? 560 : 950;
 
-      setSettings({
-        tier,
-        reducedMotion,
-        webglSupported,
-        dpr,
-        particleCount,
+      setSettings((prev) => {
+        if (
+          prev.tier === tier &&
+          prev.reducedMotion === reducedMotion &&
+          prev.webglSupported === webglSupported &&
+          prev.dpr[1] === dpr[1] &&
+          prev.particleCount === particleCount
+        ) {
+          return prev;
+        }
+        return {
+          tier,
+          reducedMotion,
+          webglSupported,
+          dpr,
+          particleCount,
+        };
       });
     };
 

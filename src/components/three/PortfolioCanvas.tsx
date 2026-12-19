@@ -48,7 +48,7 @@ function SceneRig({
   const cursorLightRef = useRef<THREE.PointLight>(null);
   const cursorRimRef = useRef<THREE.PointLight>(null);
   const fogRef = useRef<THREE.Fog>(null);
-  const pointerRef = useGlobalPointer(reducedMotion || isCompact);
+  const pointerRef = useGlobalPointer(reducedMotion);
   const smoothedPointer = useRef({ x: 0, y: 0 });
   const cameraRoll = useRef(0);
 
@@ -77,8 +77,8 @@ function SceneRig({
     const snap = syncRef.current;
     const p = THREE.MathUtils.clamp(snap.cameraProgress, 0, 1);
 
-    const rawPx = reducedMotion || isCompact ? 0 : pointerRef.current.x;
-    const rawPy = reducedMotion || isCompact ? 0 : pointerRef.current.y;
+    const rawPx = reducedMotion ? 0 : pointerRef.current.x;
+    const rawPy = reducedMotion ? 0 : pointerRef.current.y;
     smoothedPointer.current.x = THREE.MathUtils.damp(smoothedPointer.current.x, rawPx, 7, delta);
     smoothedPointer.current.y = THREE.MathUtils.damp(smoothedPointer.current.y, rawPy, 7, delta);
     const px = smoothedPointer.current.x;
@@ -88,11 +88,12 @@ function SceneRig({
     posCurve.getPointAt(p, desiredPos.current);
     lookCurve.getPointAt(p, desiredLook.current);
 
-    if (!reducedMotion && !isCompact) {
-      desiredPos.current.x += px * 0.85;
-      desiredPos.current.y += py * 0.52;
-      desiredLook.current.x += px * 0.28;
-      desiredLook.current.y += py * 0.16;
+    if (!reducedMotion) {
+      const parallaxScale = isCompact ? 0.42 : 1;
+      desiredPos.current.x += px * 0.85 * parallaxScale;
+      desiredPos.current.y += py * 0.52 * parallaxScale;
+      desiredLook.current.x += px * 0.28 * parallaxScale;
+      desiredLook.current.y += py * 0.16 * parallaxScale;
     }
 
     const dampSpeed = reducedMotion ? 16 : 4.5;
@@ -108,7 +109,7 @@ function SceneRig({
     // Local viewport roll tilt after lookAt keeps distant Z-sections centered
     cameraRoll.current = THREE.MathUtils.damp(
       cameraRoll.current,
-      !reducedMotion && !isCompact ? -px * 0.036 : 0,
+      !reducedMotion ? -px * (isCompact ? 0.02 : 0.036) : 0,
       4.5,
       delta
     );
@@ -116,33 +117,33 @@ function SceneRig({
       camera.rotateZ(cameraRoll.current);
     }
 
-    // Live 3D Cursor Key + Rim Lights tracking global pointer near active look target
-    if (cursorLightRef.current && !reducedMotion && !isCompact) {
+    // Live 3D Cursor / Touch Key + Rim Lights tracking global pointer near active look target
+    if (cursorLightRef.current && !reducedMotion) {
       cursorLightRef.current.position.x = THREE.MathUtils.damp(
         cursorLightRef.current.position.x,
-        currentLook.current.x + px * 4.5,
+        currentLook.current.x + px * (isCompact ? 3.2 : 4.5),
         8,
         delta
       );
       cursorLightRef.current.position.y = THREE.MathUtils.damp(
         cursorLightRef.current.position.y,
-        currentLook.current.y + py * 3.0,
+        currentLook.current.y + py * (isCompact ? 2.2 : 3.0),
         8,
         delta
       );
       cursorLightRef.current.position.z = camera.position.z - 2.6;
     }
 
-    if (cursorRimRef.current && !reducedMotion && !isCompact) {
+    if (cursorRimRef.current && !reducedMotion) {
       cursorRimRef.current.position.x = THREE.MathUtils.damp(
         cursorRimRef.current.position.x,
-        currentLook.current.x - px * 4.2,
+        currentLook.current.x - px * (isCompact ? 2.8 : 4.2),
         6,
         delta
       );
       cursorRimRef.current.position.y = THREE.MathUtils.damp(
         cursorRimRef.current.position.y,
-        currentLook.current.y - py * 2.6,
+        currentLook.current.y - py * (isCompact ? 1.8 : 2.6),
         6,
         delta
       );
@@ -221,7 +222,7 @@ function SceneRig({
       <pointLight
         ref={cursorLightRef}
         position={[0, 0.2, 2]}
-        intensity={isCompact || reducedMotion ? 0 : 36}
+        intensity={reducedMotion ? 0 : isCompact ? 22 : 36}
         distance={24}
         decay={1}
         color={TOKENS.colors.iceCyan}
@@ -229,7 +230,7 @@ function SceneRig({
       <pointLight
         ref={cursorRimRef}
         position={[0, -0.4, 0]}
-        intensity={isCompact || reducedMotion ? 0 : 22}
+        intensity={reducedMotion ? 0 : isCompact ? 14 : 22}
         distance={22}
         decay={1}
         color={TOKENS.colors.violet}

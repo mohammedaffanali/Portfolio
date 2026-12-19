@@ -18,8 +18,8 @@ export function MagneticWrapper({
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (disabled || !ref.current) return;
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (disabled || e.pointerType !== "mouse" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
@@ -31,11 +31,14 @@ export function MagneticWrapper({
   return (
     <div
       ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handleLeave}
       style={{
         transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-        transition: offset.x === 0 && offset.y === 0 ? "transform 280ms cubic-bezier(0.22,1,0.36,1)" : "transform 80ms linear",
+        transition:
+          offset.x === 0 && offset.y === 0
+            ? "transform 280ms cubic-bezier(0.22,1,0.36,1)"
+            : "transform 80ms linear",
       }}
       className={`inline-block ${className}`}
     >

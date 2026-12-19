@@ -119,10 +119,11 @@ export function Navbar() {
         onClick={(e) => {
           if (e.target === e.currentTarget) closeMenu();
         }}
-        className="fixed inset-0 z-[55] flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-20"
+        className="fixed inset-0 z-[55] flex max-h-[100dvh] flex-col justify-between overflow-y-auto overscroll-contain px-6 py-8 sm:px-12 lg:px-20"
         style={{
           backgroundColor: "var(--overlay-backdrop)",
           backdropFilter: "blur(20px)",
+          paddingBottom: "max(2rem, env(safe-area-inset-bottom))",
           clipPath: menuOpen ? "inset(0 0 0 0)" : "inset(0 0 100% 0)",
           pointerEvents: menuOpen ? "auto" : "none",
           visibility: menuOpen ? "visible" : "hidden",

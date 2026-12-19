@@ -29,8 +29,8 @@ export function ProjectShowcaseRow({
   const reverse = index % 2 === 1;
   const num = String(index + 1).padStart(2, "0");
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -43,17 +43,22 @@ export function ProjectShowcaseRow({
   return (
     <SyncedReveal>
       <article
-        onMouseEnter={() => onHover(project.accentColor)}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") onHover(project.accentColor);
+        }}
         className="grid items-center gap-8 border-t border-white/10 pt-12 lg:grid-cols-12 lg:gap-12"
       >
         {/* Large Cinematic Product Visual Stage */}
         <div
           className={`lg:col-span-7 ${reverse ? "lg:order-2" : "lg:order-1"}`}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
         >
           <div
-            onClick={() => onOpen(project)}
+            onClick={() => {
+              onHover(project.accentColor);
+              onOpen(project);
+            }}
             data-cursor="view"
             role="button"
             tabIndex={0}

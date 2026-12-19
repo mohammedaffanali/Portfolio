@@ -54,13 +54,13 @@ export function ThemeLogoToggle({ reducedMotion = false }: ThemeLogoToggleProps)
               <motion.circle
                 cx="22"
                 cy="14"
-                r="6.2"
+                r="6.1"
                 fill="black"
                 initial={false}
                 animate={{
-                  cx: isLight ? 30 : 21.8,
-                  cy: isLight ? 6 : 14.2,
-                  r: isLight ? 0 : 6.1,
+                  cx: isLight ? 31 : 21.8,
+                  cy: isLight ? 5 : 14.2,
+                  opacity: isLight ? 0 : 1,
                 }}
                 transition={
                   reducedMotion
@@ -126,17 +126,18 @@ export function ThemeLogoToggle({ reducedMotion = false }: ThemeLogoToggleProps)
           <motion.circle
             cx="18"
             cy="18"
-            r={isLight ? 6.1 : 7.3}
+            r="7.2"
             mask={`url(#${maskId})`}
             animate={{
               fill: isLight ? "var(--accent-gold)" : "var(--accent-ice)",
-              r: isLight ? 6.1 : 7.3,
+              scale: isLight ? 0.85 : 1,
             }}
             transition={
               reducedMotion
                 ? { duration: 0 }
                 : { type: "spring", stiffness: 250, damping: 20 }
             }
+            style={{ transformOrigin: "18px 18px" }}
           />
         </motion.svg>
       </span>

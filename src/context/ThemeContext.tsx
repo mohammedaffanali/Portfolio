@@ -32,16 +32,16 @@ function applyDocumentTheme(mode: ThemeMode) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      const initial: ThemeMode = saved === "light" ? "light" : "dark";
+      const initial: ThemeMode = saved === "dark" ? "dark" : "light";
       setThemeState(initial);
       applyDocumentTheme(initial);
     } catch {
-      applyDocumentTheme("dark");
+      applyDocumentTheme("light");
     }
   }, []);
 
